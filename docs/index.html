@@ -1,12 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Lee Whitney</title>
-<meta http-equiv="refresh" content="0; url=resume.pdf">
-<link rel="canonical" href="resume.pdf">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lee Whitney, Lead iOS Engineer</title>
+<meta name="description" content="Lee Whitney, lead iOS engineer. Recent work: an LLM assistant for a production app, a voice-first LLM chat app and TTS reader, and a small speech alignment model that runs on iPhone.">
+<meta property="og:title" content="Lee Whitney, Lead iOS Engineer">
+<meta property="og:description" content="DriveChat, an AI assistant for Aladdin Connect, an on-device word aligner, and RiffMCP.">
+<meta property="og:image" content="https://whitneyland.github.io/assets/social.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --surface: #141418;
+    --line: #26262e;
+    --text: #f2f2f5;
+    --muted: #9a9aa6;
+    --faint: #6c6c78;
+    --accent: #b4a0ff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding-top: 88px; padding-bottom: 56px; }
+  .kicker {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.05; margin: 0 0 10px; font-weight: 600; letter-spacing: -0.5px; }
+  .role { font-size: 21px; margin: 0 0 22px; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 16px; }
+  .links .plain { color: var(--faint); }
+
+  section.work { padding: 40px 0; border-top: 1px solid var(--line); }
+  .meta { color: var(--faint); font-size: 14px; margin: 0 0 8px; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 0 0 18px; font-weight: 600; letter-spacing: -0.2px; }
+  p { margin: 0 0 14px; }
+  .body { color: var(--muted); max-width: 760px; }
+  .body p { margin: 0 0 12px; }
+  ul.points { list-style: none; padding: 0; margin: 0 0 16px; max-width: 760px; }
+  ul.points li { color: var(--muted); padding-left: 18px; position: relative; margin: 0 0 9px; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); opacity: 0.8; }
+  .note { color: var(--faint); font-size: 15px; max-width: 760px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 16px; margin-top: 4px; }
+  .actions .primary { font-weight: 600; }
+
+  .video {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+    margin: 0 0 22px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: #000; cursor: pointer;
+  }
+  .video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
+  .video:hover img { opacity: 0.92; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play {
+    position: absolute; left: 20px; bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px 10px 14px; border-radius: 999px;
+    background: rgba(11, 11, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: var(--text); font: 600 15px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    transition: background 0.2s;
+  }
+  .play::before {
+    content: ""; border-style: solid; border-width: 7px 0 7px 11px;
+    border-color: transparent transparent transparent var(--text);
+  }
+  .video:hover .play { background: rgba(60, 48, 110, 0.9); }
+  .video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 20px; }
+  .stats.three { grid-template-columns: repeat(3, 1fr); }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+  .stat .n { font-size: 26px; font-weight: 600; line-height: 1.1; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+  .earlier { list-style: none; padding: 0; margin: 0; }
+  .earlier li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 210px 1fr; gap: 16px; }
+  .earlier li:last-child { border-bottom: 0; }
+  .earlier .desc { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding-top: 36px; padding-bottom: 64px; color: var(--faint); font-size: 15px; }
+  footer .links { margin-top: 8px; }
+
+  @media (max-width: 760px) {
+    header.top { padding-top: 56px; padding-bottom: 40px; }
+    .play { left: 12px; bottom: 12px; padding: 8px 14px 8px 11px; font-size: 13px; gap: 8px; }
+    .play::before { border-width: 6px 0 6px 9px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats.three { grid-template-columns: 1fr; }
+    .earlier li { grid-template-columns: 1fr; gap: 2px; }
+    h2 { font-size: 25px; }
+    .stat .n { font-size: 22px; white-space: nowrap; }
+  }
+</style>
 </head>
 <body>
-<p><a href="resume.pdf">Resume</a></p>
+
+<header class="top wrap">
+  <p class="kicker">Portfolio</p>
+  <h1>Lee Whitney</h1>
+  <p class="role">Lead iOS Engineer</p>
+  <p class="lede">Lately most of my work is AI engineering: an LLM assistant for a production app, a voice-first LLM chat app and TTS reader I built on my own, and a small speech alignment model, trained from scratch, that runs on iPhone.</p>
+  <div class="links">
+    <a href="mailto:lee@whitneyland.com">lee@whitneyland.com</a>
+    <a href="https://www.linkedin.com/in/leewhitney">LinkedIn</a>
+    <a href="https://github.com/whitneyland">GitHub</a>
+    <a href="https://stackoverflow.com/users/700206/whitneyland">Stack Overflow</a>
+    <span class="plain">Dallas, TX</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="work" id="drivechat">
+    <h2>DriveChat: voice-first AI chat and TTS reader</h2>
+    <button class="video" data-id="83ojCuHNBaA" aria-label="Play the DriveChat demo video">
+      <img src="assets/drivechat-demo.jpg" alt="DriveChat reading a research paper aloud, with the current sentence highlighted">
+      <span class="play">Play demo, 1:43</span>
+    </button>
+    <ul class="points">
+      <li>Reader: imports PDF, EPUB, DOCX, and scanned pages. Keeps the original page layout and reads aloud with synced word highlighting.</li>
+      <li>Chat: on-device speech recognition built on Apple SpeechAnalyzer, hands-free control with the Action Button, and durable conversation sync.</li>
+      <li>Built with coding agents running in parallel, and validation loops that let them verify their own work: about 110k lines of Swift, a TypeScript backend, and a Python ML pipeline.</li>
+    </ul>
+    <div class="actions"><a class="primary" href="https://youtu.be/83ojCuHNBaA">Watch demo video (1:43)</a></div>
+  </section>
+
+  <section class="work" id="assistant">
+    <h2>AI assistant for Aladdin Connect</h2>
+    <div class="body">
+      <p>Aladdin Connect lets you open, close, and monitor garage doors, gates, and compatible smart devices from your phone. The assistant lets customers ask for things in plain English: check a door, set up a rule, connect to Wi-Fi, or fix a problem. It uses the same account and device actions as the app, searches the product manuals and cites them, and reads the live state of the door to troubleshoot.</p>
+      <p>I designed and built the first version end to end, including the native SwiftUI app and the TypeScript backend.</p>
+    </div>
+  </section>
+
+  <section class="work" id="aligner">
+    <h2>On-device word-start aligner for TTS highlighting</h2>
+    <div class="body">
+      <p>Many TTS engines give word times that are late, early, or missing, so the highlighted word drifts from the voice. I trained a small aligner that finds where each word starts in TTS audio from any engine, and runs on iPhone during playback.</p>
+      <p>I trained it in PyTorch on audio from five TTS engines with labels from the <a href="https://montreal-forced-aligner.readthedocs.io/">Montreal Forced Aligner</a> (MFA), the standard desktop aligner. I scored it against blind hand marks, next to about ten other aligners and engine timings, on the same audio and with the same package rules.</p>
+    </div>
+    <div class="stats three">
+      <div class="stat"><div class="n">570 kB</div><div class="l">Added to the app. Core ML, 4-bit weights.</div></div>
+      <div class="stat"><div class="n">Within 1 ms</div><div class="l">Of MFA's average word-start error, on 280 hand-marked words.</div></div>
+      <div class="stat"><div class="n">3x smaller</div><div class="l">Than the smallest open aligner I tested. None of them matched MFA.</div></div>
+    </div>
+  </section>
+
+  <section class="work" id="riffmcp">
+    <h2>RiffMCP: LLMs that compose and play music</h2>
+    <button class="video" data-id="Ksfw34dtIro" aria-label="Play the RiffMCP demo video">
+      <img src="https://i.ytimg.com/vi/Ksfw34dtIro/maxresdefault.jpg" alt="RiffMCP demo" loading="lazy">
+      <span class="play">Play demo, 4:06</span>
+    </button>
+    <ul class="points">
+      <li>A native macOS MCP server. The LLM writes music in a JSON sequence format, and RiffMCP plays it with a high-quality soundfont and renders sheet music.</li>
+      <li>Works with Claude Desktop, Gemini CLI, and other MCP clients.</li>
+    </ul>
+    <div class="actions">
+      <a class="primary" href="https://youtu.be/Ksfw34dtIro">Watch demo video (4:06)</a>
+      <a href="https://github.com/whitneyland/riffmcp">GitHub</a>
+      <a href="https://whitneyland.github.io/riffmcp">Project site</a>
+    </div>
+  </section>
+
+  <section class="work" id="aladdin-connect">
+    <h2>Aladdin Connect: smart home and access control app</h2>
+    <div class="body">
+      <p>I lead iOS development for Aladdin Connect, which has a 4.8 rating from 116K ratings in the App Store.</p>
+      <p>Much of the app was older UIKit code. I moved it to SwiftUI and Swift concurrency a piece at a time, alongside new features. Those include managing several doors in one place, sharing access with family and guests, a history of door events, and the full app on iPad.</p>
+    </div>
+    <div class="actions"><a href="https://apps.apple.com/us/app/aladdin-connect/id1024722275">Aladdin Connect in the App Store</a></div>
+  </section>
+
+  <section class="work" id="earlier">
+    <h2>Earlier work</h2>
+    <ul class="earlier">
+      <li><span><a href="https://github.com/whitneyland/SwiftOpenCV">SwiftOpenCV</a></span><span class="desc">OpenCV and Tesseract OCR from Swift on iOS. 184 stars on GitHub.</span></li>
+      <li><span>Light Factory</span><span class="desc">Personalized video platform for iOS and Android, with campaigns for Universal Music, Sony Music, Disney, and Amazon.</span></li>
+      <li><span><a href="https://youtu.be/wdr5qwjjvXc">SwiftUI rebuild</a></span><span class="desc">A top-rated app UI rebuilt from scratch in SwiftUI, as practice in motion, layout, and native feel. Video, 2022.</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Lee Whitney
+  <div class="links">
+    <a href="mailto:lee@whitneyland.com">lee@whitneyland.com</a>
+    <a href="https://www.linkedin.com/in/leewhitney">LinkedIn</a>
+    <a href="https://github.com/whitneyland">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("button.video").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = document.createElement("div");
+      box.className = "video";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      b.replaceWith(box);
+    });
+  });
+</script>
 </body>
 </html>
