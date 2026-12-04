@@ -86,6 +86,9 @@
   .video:hover .play { background: rgba(60, 48, 110, 0.9); }
   .video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+  .figure { max-width: 760px; margin: 6px 0 22px; }
+  .figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+  .figure figcaption { margin-top: 10px; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 20px; max-width: 760px; }
   .stats.three { grid-template-columns: repeat(3, 1fr); }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
@@ -157,6 +160,10 @@
       <p>Many TTS engines give word times that are late, early, or missing, so the highlighted word drifts from the voice. I trained a small aligner that finds where each word starts in TTS audio from any engine, and runs on iPhone during playback.</p>
       <p>I trained it in PyTorch on audio from five TTS engines with labels from the <a href="https://montreal-forced-aligner.readthedocs.io/">Montreal Forced Aligner</a> (MFA), the standard desktop aligner. I scored it against blind hand marks, next to about ten other aligners and engine timings, on the same audio and with the same package rules.</p>
     </div>
+    <figure class="figure">
+      <img src="assets/aligner-spectrogram.jpg" width="1824" height="760" loading="lazy" alt="Spectrogram of the spoken words both wheels turned freely, with a line at the start of each word">
+      <figcaption class="note">A real clip from the development set. Lines mark the model's word starts: 110, 460, 810, and 1090 ms.</figcaption>
+    </figure>
     <div class="stats three">
       <div class="stat"><div class="n">570 kB</div><div class="l">Added to the app. Core ML, 4-bit weights.</div></div>
       <div class="stat"><div class="n">Within 1 ms</div><div class="l">Of MFA's average word-start error, on 280 hand-marked words.</div></div>
