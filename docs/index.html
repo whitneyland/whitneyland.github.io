@@ -63,7 +63,7 @@
   .actions .primary { font-weight: 600; }
 
   .video {
-    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+    position: relative; display: block; width: 66%; aspect-ratio: 16 / 9;
     margin: 0 0 22px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; background: #000; cursor: pointer;
   }
@@ -102,6 +102,7 @@
 
   @media (max-width: 760px) {
     header.top { padding-top: 56px; padding-bottom: 40px; }
+    .video { width: 100%; }
     .play { left: 12px; bottom: 12px; padding: 8px 14px 8px 11px; font-size: 13px; gap: 8px; }
     .play::before { border-width: 6px 0 6px 9px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
