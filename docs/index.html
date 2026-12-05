@@ -134,16 +134,16 @@
 
   <section class="work" id="drivechat">
     <h2>DriveChat: voice-first AI chat and TTS reader</h2>
-    <button class="video" data-id="83ojCuHNBaA" aria-label="Play the DriveChat demo video">
+    <button class="video" data-video-link="drivechat-demo" aria-label="Play the DriveChat demo video">
       <img src="assets/drivechat-demo.jpg" alt="DriveChat reading a research paper aloud, with the current sentence highlighted">
-      <span class="play">Play demo, 1:43</span>
+      <span class="play">Play demo, 1:49</span>
     </button>
     <ul class="points">
       <li>Reader: imports PDF, EPUB, DOCX, and scanned pages. Keeps the original page layout and reads aloud with synced word highlighting.</li>
       <li>Chat: on-device speech recognition built on Apple SpeechAnalyzer, hands-free control with the Action Button, and durable conversation sync.</li>
       <li>Built with coding agents running in parallel, and validation loops that let them verify their own work: about 110k lines of Swift, a TypeScript backend, and a Python ML pipeline.</li>
     </ul>
-    <div class="actions"><a class="primary" href="https://youtu.be/83ojCuHNBaA">Watch demo video (1:43)</a></div>
+    <div class="actions"><a class="primary" id="drivechat-demo" href="https://youtu.be/B4kyBCx3dwg">Watch demo video (1:49)</a></div>
   </section>
 
   <section class="work" id="assistant">
@@ -223,8 +223,10 @@
     b.addEventListener("click", function () {
       var box = document.createElement("div");
       box.className = "video";
+      var link = b.dataset.videoLink && document.getElementById(b.dataset.videoLink);
+      var videoId = link ? link.pathname.slice(1) : b.dataset.id;
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0&playsinline=1";
+      f.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0&playsinline=1";
       f.title = b.getAttribute("aria-label");
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
